@@ -1,0 +1,32 @@
+# gradle
+.gradle/
+build/
+mcmodsrepo/
+out/
+classes/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+eclipse/
+
+# fabric/forge
+run/
+runs/
+run-data/
+
+# secrets e configs locais com chave de API
+config/ideiaspoderes-common.toml
+*.env
+*.key
+
+# sistema
+.DS_Store
+Thumbs.db

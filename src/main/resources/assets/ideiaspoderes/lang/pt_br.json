@@ -1,0 +1,13 @@
+{
+  "key.categories.ideiaspoderes": "Ideias = Poderes",
+  "key.ideiaspoderes.open_gui": "Abrir aba de ideias",
+  "key.ideiaspoderes.activate": "Ativar poder",
+  "gui.ideiaspoderes.title": "Ideias = Poderes",
+  "gui.ideiaspoderes.idea": "Sua ideia",
+  "gui.ideiaspoderes.hint": "Ex: tornado de fogo azul...",
+  "gui.ideiaspoderes.create": "Criar poder",
+  "gui.ideiaspoderes.limit": "Maximo de 100 caracteres",
+  "chat.ideiaspoderes.0.prefix": "§7[IA] §f",
+  "chat.ideiaspoderes.1.prefix": "§a[PODER] §f",
+  "chat.ideiaspoderes.2.prefix": "§c[ERRO] §f"
+}
