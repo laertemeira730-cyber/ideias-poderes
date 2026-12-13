@@ -1,5 +1,6 @@
 package com.laertemeira.ideiaspoderes.ai;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.laertemeira.ideiaspoderes.config.ModConfig;
@@ -76,12 +77,47 @@ public final class LlmClient {
         return CLIENT.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(response -> {
                     if (response.statusCode() < 200 || response.statusCode() >= 300) {
-                        throw new IllegalStateException("A API de IA respondeu com erro HTTP " + response.statusCode());
+                        throw new IllegalStateException(describeApiError(response.statusCode(), response.body()));
                     }
                     JsonObject body = JsonParser.parseString(response.body()).getAsJsonObject();
                     String content = body.getAsJsonArray("choices").get(0).getAsJsonObject()
                             .getAsJsonObject("message").get("content").getAsString();
                     return JsonParser.parseString(content).getAsJsonObject();
                 });
+    }
+
+    private static String describeApiError(int statusCode, String rawBody) {
+        String detail = rawBody == null ? "" : rawBody.strip();
+        try {
+            JsonObject body = JsonParser.parseString(detail).getAsJsonObject();
+            detail = firstMessage(body);
+        } catch (Exception ignored) {
+        }
+        if (detail.isEmpty()) {
+            return "A API de IA respondeu com erro HTTP " + statusCode + " (sem detalhes na resposta).";
+        }
+        if (detail.length() > 300) {
+            detail = detail.substring(0, 300) + "...";
+        }
+        return "A API de IA respondeu com erro HTTP " + statusCode + ": " + detail;
+    }
+
+    private static String firstMessage(JsonObject body) {
+        for (String key : new String[] {"message", "detail", "error"}) {
+            JsonElement element = body.get(key);
+            if (element == null) {
+                continue;
+            }
+            if (element.isJsonPrimitive()) {
+                return element.getAsString();
+            }
+            if (element.isJsonObject()) {
+                String nested = firstMessage(element.getAsJsonObject());
+                if (!nested.isEmpty()) {
+                    return nested;
+                }
+            }
+        }
+        return "";
     }
 }
