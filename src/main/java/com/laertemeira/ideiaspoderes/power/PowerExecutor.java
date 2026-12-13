@@ -12,6 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -63,7 +64,9 @@ public final class PowerExecutor {
                 target.hurt(player.damageSources().playerAttack(player), power.damage);
                 Vec3 away = target.position().subtract(origin).normalize();
                 target.push(away.x * 0.8D, 0.4D, away.z * 0.8D);
-                applyEffects(target, power);
+                if (target instanceof LivingEntity living) {
+                    applyEffects(living, power);
+                }
             }
         }
     }
@@ -95,7 +98,9 @@ public final class PowerExecutor {
             if (power.damage > 0) {
                 target.hurt(player.damageSources().playerAttack(player), power.damage);
             }
-            applyEffects(target, power);
+            if (target instanceof LivingEntity living) {
+                applyEffects(living, power);
+            }
         });
     }
 
@@ -107,7 +112,7 @@ public final class PowerExecutor {
         return player.getEyePosition().add(player.getLookAngle().scale(BLAST_RANGE * 0.5D));
     }
 
-    private static void applyEffects(Entity target, PowerDefinition power) {
+    private static void applyEffects(LivingEntity target, PowerDefinition power) {
         if (power.effects.isEmpty()) {
             return;
         }
